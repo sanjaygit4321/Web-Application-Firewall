@@ -1,0 +1,50 @@
+[
+    {
+        "pattern": "SELECT",
+        "type": "keyword",
+        "description": "SQL injection keyword",
+        "severity": "High"
+    },
+    {
+        "pattern": "<script>",
+        "type": "keyword",
+        "description": "Cross-site scripting (XSS) tag",
+        "severity": "High"
+    },
+    {
+        "pattern": "regex:UNION.*SELECT",
+        "type": "regex",
+        "description": "Advanced SQL Injection pattern",
+        "severity": "Critical"
+    },
+    {
+        "pattern": "../",
+        "type": "keyword",
+        "description": "Directory traversal attempt",
+        "severity": "Medium"
+    },
+    {
+        "pattern": "DROP",
+        "type": "keyword",
+        "description": "SQL Injection database command",
+        "severity": "Critical"
+    },
+    {
+        "pattern": "--",
+        "type": "keyword",
+        "description": "SQL Injection comment",
+        "severity": "Low"
+    },
+    {
+        "pattern": "DELETE",
+        "type": "keyword",
+        "description": "SQL Injection database command",
+        "severity": "High"
+    },
+    {
+        "pattern": "TRUNCATE",
+        "type": "keyword",
+        "description": "SQL Injection database command",
+        "severity": "High"
+    }
+]

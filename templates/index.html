@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WAF Simulator</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .log-table th, .log-table td {
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            text-align: left;
+        }
+        .log-table th {
+            background-color: #e9ecef;
+        }
+        .status-blocked {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .status-allowed {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web App Firewall Simulator</h1>
+        <form method="POST">
+            <textarea name="user_input" rows="5" cols="50" placeholder="Enter your request..."></textarea><br>
+            <button type="submit">Send Request</button>
+        </form>
+        {% if '✅' in alert %}
+            <p class="alert alert-success">{{ alert }}</p>
+        {% elif '⚠️' in alert %}
+            <p class="alert alert-danger">{{ alert }}</p>
+        {% endif %}
+        
+        <a href="/manage">Manage WAF Rules</a>
+
+        <hr>
+        
+        <h2>Recent WAF Logs</h2>
+        <table class="log-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Input</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp }}</td>
+                        <td>{{ log.input }}</td>
+                        <td class="{% if log.status == 'Blocked' %}status-blocked{% else %}status-allowed{% endif %}">{{ log.status }}</td>
+                        <td>{{ log.reason }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table><br>
+        <form method="POST" action="/clear_logs" style="display:inline;">
+    <button type="submit">Clear Logs</button>
+</form>
+    </div>
+</body>
+</html>

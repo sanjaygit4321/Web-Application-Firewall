@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage WAF Rules</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Manage WAF Rules</h1>
+        <h2>Current Rules:</h2>
+        <ul class="rule-list">
+            {% for rule in rules %}
+                <li class="rule-item">
+                    <div class="rule-info">
+                        <strong>{{ rule.pattern }}</strong><br>
+                        <small>(Type: {{ rule.type | capitalize }}, Description: {{ rule.description }}, Severity: {{ rule.severity }})</small>
+                    </div>
+                    <form method="POST">
+                        <input type="hidden" name="delete_pattern" value="{{ rule.pattern }}">
+                        <button type="submit" class="delete-button">Delete</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+        <h2>Add New Rule:</h2>
+        <form method="POST" class="add-rule-form">
+            <div>
+                <label for="new_pattern">Pattern:</label>
+                <input type="text" id="new_pattern" name="new_pattern" placeholder="Enter keyword or regex" required>
+            </div>
+            <div>
+                <label for="new_type">Type:</label>
+                <select id="new_type" name="new_type">
+                    <option value="keyword">Keyword</option>
+                    <option value="regex">Regex</option>
+                </select>
+            </div>
+            <div>
+                <label for="new_description">Description:</label>
+                <input type="text" id="new_description" name="new_description" placeholder="e.g., SQL Injection keyword">
+            </div>
+            <div>
+                <label for="new_severity">Severity:</label>
+                <select id="new_severity" name="new_severity">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+            </div>
+            <div class="form-button-group">
+                <button type="submit">Add Rule</button>
+            </div>
+        </form>
+        <a href="/">Back to Simulator</a>
+    </div>
+</body>
+</html>
